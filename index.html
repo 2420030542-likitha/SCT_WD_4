@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Neo Task - Premium Glassmorphic Productivity App</title>
+    <meta name="title" content="Neo Task - Premium Glassmorphic Productivity App">
+    <meta name="description" content="Organize your life with Neo Task. A premium glassmorphic to-do web application featuring task categories, subtask checklists, due date alerts, priorities, dynamic search/filters, and interactive productivity analytics.">
+    <meta name="keywords" content="To-do list, Productivity planner, Task manager, Glassmorphism, Minimax planner, HTML5 to-do, Web App, LocalStorage planner">
+    <meta name="author" content="Mounish85">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Neo Task - Premium Glassmorphic Productivity App">
+    <meta property="og:description" content="Boost your productivity with customized task categories, dynamic checklists, custom themes, procedural audio, and productivity statistics.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-cyberpunk">
+    <!-- Confetti Canvas Background -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Main App Container -->
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <span class="logo-icon">✓</span>
+                    <h1 class="logo-text">NEO <span class="accent-text">TASK</span></h1>
+                </div>
+                <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Close sidebar">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>
+                </button>
+            </div>
+
+            <!-- Navigation Filters -->
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Views</div>
+                <ul class="nav-list">
+                    <li>
+                        <button class="nav-item active" id="view-all" data-filter="all">
+                            <span class="nav-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3M19,5V19H5V5H19M7,7V9H17V7H7M7,11V13H17V11H7M7,15V17H14V15H7Z"/></svg>
+                            </span>
+                            <span class="nav-label">All Tasks</span>
+                            <span class="nav-count" id="count-all">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" id="view-today" data-filter="today">
+                            <span class="nav-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z"/></svg>
+                            </span>
+                            <span class="nav-label">Today</span>
+                            <span class="nav-count" id="count-today">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" id="view-starred" data-filter="starred">
+                            <span class="nav-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg>
+                            </span>
+                            <span class="nav-label">Starred</span>
+                            <span class="nav-count" id="count-starred">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" id="view-overdue" data-filter="overdue">
+                            <span class="nav-icon danger-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M13,13H11V7H13M12,17.3A1.3,1.3 0 1,0 12,14.7A1.3,1.3 0 0,0 12,17.3M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/></svg>
+                            </span>
+                            <span class="nav-label text-danger">Overdue</span>
+                            <span class="nav-count badge-danger" id="count-overdue">0</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Lists Categories -->
+                <div class="nav-section-header">
+                    <span class="nav-section-title">Lists</span>
+                    <button id="add-list-btn" class="icon-btn" aria-label="Add custom list" title="Add custom list">
+                        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg>
+                    </button>
+                </div>
+                <ul class="nav-list" id="sidebar-categories-list">
+                    <!-- Categories injected dynamically -->
+                </ul>
+            </nav>
+
+            <!-- Sidebar Footer Controls -->
+            <div class="sidebar-footer">
+                <button id="sound-toggle" class="control-btn" aria-label="Toggle sound">
+                    <svg class="icon icon-sound-on" viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="currentColor" d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
+                    </svg>
+                    <svg class="icon icon-sound-off hidden" viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="currentColor" d="M12,4L9.91,6.09L12,8.18M4.27,3L3,4.27L7.73,9H3V15H7L12,20V13.27L16.25,17.53C15.58,18.04 14.83,18.44 14,18.71V20.77C15.38,20.44 16.63,19.79 17.7,18.9L20.73,21.93L22,20.66L4.27,3M19,12C19,12.9 18.82,13.75 18.47,14.5L19.97,16C20.62,14.82 21,13.46 21,12C21,7.72 18,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12M16.5,12C16.5,10.23 15.5,8.71 14,7.97V10.18L16.45,12.63C16.48,12.43 16.5,12.22 16.5,12Z" />
+                    </svg>
+                    <span>Sound Synth</span>
+                </button>
+
+                <!-- Theme Control -->
+                <div class="theme-dropdown-wrapper">
+                    <button id="theme-btn" class="control-btn theme-btn" aria-haspopup="true" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A9,9 0 0,0 21,12A9,9 0 0,0 12,3M12,19A7,7 0 0,1 5,12A7,7 0 0,1 12,5A7,7 0 0,1 19,12A7,7 0 0,1 12,19M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7Z"/></svg>
+                        <span>Theme</span>
+                    </button>
+                    <div id="theme-menu" class="theme-menu">
+                        <button class="theme-opt active" data-theme="cyberpunk">
+                            <span class="color-dot cp-dot"></span> Cyberpunk
+                        </button>
+                        <button class="theme-opt" data-theme="aurora">
+                            <span class="color-dot au-dot"></span> Sunset Aurora
+                        </button>
+                        <button class="theme-opt" data-theme="frost">
+                            <span class="color-dot fr-dot"></span> Frost Light
+                        </button>
+                        <button class="theme-opt" data-theme="slate">
+                            <span class="color-dot sl-dot"></span> Midnight Slate
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Panel -->
+        <main class="app-workspace">
+            <!-- Header dashboard / stat summary -->
+            <header class="workspace-header">
+                <!-- Mobile burger toggle -->
+                <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Open navigation sidebar">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z"/></svg>
+                </button>
+
+                <!-- Dynamic Title -->
+                <div class="header-title-area">
+                    <h2 id="current-list-title" class="workspace-title">All Tasks</h2>
+                    <p id="current-list-desc" class="workspace-subtitle">A comprehensive overview of your activities.</p>
+                </div>
+
+                <!-- Productivity Progress Ring -->
+                <div class="productivity-card glass-card">
+                    <div class="progress-ring-container">
+                        <svg class="progress-ring" width="60" height="60">
+                            <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.06)" stroke-width="4" fill="transparent" r="24" cx="30" cy="30"/>
+                            <circle class="progress-ring-bar" id="completion-bar" stroke="var(--accent-color)" stroke-width="4" fill="transparent" r="24" cx="30" cy="30"/>
+                        </svg>
+                        <span class="progress-value" id="completion-percentage">0%</span>
+                    </div>
+                    <div class="productivity-info">
+                        <div class="prod-stat"><span class="stat-num" id="stat-completed">0</span>/<span class="stat-total" id="stat-total">0</span> Completed</div>
+                        <div class="prod-lbl">Performance Rate</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Filter & Search controls -->
+            <section class="workspace-controls glass-card">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/></svg>
+                    <input type="text" id="search-input" placeholder="Search tasks by title, tag, list..." aria-label="Search tasks">
+                </div>
+
+                <div class="filter-sort-row">
+                    <!-- Sort Selection -->
+                    <div class="control-select-wrapper">
+                        <label for="sort-select" class="control-label">Sort</label>
+                        <select id="sort-select" class="styled-select">
+                            <option value="date-asc">Due Date (Soonest)</option>
+                            <option value="date-desc">Due Date (Latest)</option>
+                            <option value="priority-desc">Priority (High to Low)</option>
+                            <option value="priority-asc">Priority (Low to High)</option>
+                            <option value="alphabetical-asc">Alphabetical (A-Z)</option>
+                            <option value="alphabetical-desc">Alphabetical (Z-A)</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter pills -->
+                    <div class="filter-pills" id="filter-pills-container">
+                        <button class="pill active" data-status="all">All</button>
+                        <button class="pill" data-status="pending">Active</button>
+                        <button class="pill" data-status="completed">Completed</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Area -->
+            <section class="task-board">
+                <!-- Task list stack -->
+                <div class="task-list" id="task-list-container">
+                    <!-- Tasks cards injected dynamically -->
+                </div>
+
+                <!-- Empty state visual -->
+                <div class="empty-state hidden" id="empty-state-visual">
+                    <svg viewBox="0 0 24 24" width="80" height="80" class="empty-icon">
+                        <path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-2 10H7v-2h10v2m0-4H7V7h10v2Z"/>
+                    </svg>
+                    <h3>Clear Horizon</h3>
+                    <p>No tasks fit your active search or filters. Enjoy the quiet!</p>
+                    <button class="primary-btn dynamic-add-btn" id="empty-add-btn">Add Task</button>
+                </div>
+            </section>
+
+            <!-- Floating Action Button to Add Task -->
+            <button id="floating-add-btn" class="fab-btn glow-btn" aria-label="Add new task" title="Add new task">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg>
+            </button>
+        </main>
+    </div>
+
+    <!-- Modals & Overlays -->
+    <!-- 1. Task Editor Modal -->
+    <div id="task-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-task-title">
+        <div class="modal-card glass-card">
+            <div class="modal-header-line">
+                <h2 id="modal-task-title" class="modal-heading">Create New Task</h2>
+                <button id="modal-task-close" class="icon-btn" aria-label="Close dialog">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>
+                </button>
+            </div>
+            
+            <form id="task-form" class="modal-form">
+                <input type="hidden" id="task-id">
+                
+                <div class="form-group">
+                    <label for="task-title-input" class="form-label">Title <span class="required">*</span></label>
+                    <input type="text" id="task-title-input" placeholder="What needs to be done?" required class="styled-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="task-desc-input" class="form-label">Description</label>
+                    <textarea id="task-desc-input" placeholder="Add some context details..." rows="3" class="styled-textarea"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-date-input" class="form-label">Due Date</label>
+                        <input type="date" id="task-date-input" class="styled-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-time-input" class="form-label">Due Time</label>
+                        <input type="time" id="task-time-input" class="styled-input">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-priority-select" class="form-label">Priority</label>
+                        <select id="task-priority-select" class="styled-select select-inline">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-list-select" class="form-label">Assign to List</label>
+                        <select id="task-list-select" class="styled-select select-inline">
+                            <!-- Dynamic list options -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Subtasks Area inside Modal -->
+                <div class="form-group subtasks-group">
+                    <label class="form-label">Subtasks Checklist</label>
+                    <div class="subtask-creator">
+                        <input type="text" id="subtask-quick-input" placeholder="Add subtask item..." class="styled-input">
+                        <button type="button" id="subtask-add-btn" class="icon-btn secondary-add-btn" aria-label="Add subtask">
+                            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg>
+                        </button>
+                    </div>
+                    <ul id="subtask-draft-list" class="subtask-draft-stack">
+                        <!-- Temporary subtasks rendered here -->
+                    </ul>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="modal-task-delete" class="danger-btn hidden">Delete Task</button>
+                    <div class="right-footer-btns">
+                        <button type="button" id="modal-task-cancel" class="secondary-btn">Cancel</button>
+                        <button type="submit" id="modal-task-submit" class="primary-btn glow-btn">Save Task</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Custom List Creator Modal -->
+    <div id="list-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-list-title">
+        <div class="modal-card list-modal-card glass-card">
+            <div class="modal-header-line">
+                <h2 id="modal-list-title" class="modal-heading">Create Custom List</h2>
+                <button id="modal-list-close" class="icon-btn" aria-label="Close dialog">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>
+                </button>
+            </div>
+            
+            <form id="list-form" class="modal-form">
+                <div class="form-group">
+                    <label for="list-name-input" class="form-label">List Name <span class="required">*</span></label>
+                    <input type="text" id="list-name-input" placeholder="e.g. Work, Shopping, Goals" required maxlength="18" class="styled-input">
+                </div>
+
+                <!-- Custom icons picker (SVG or emoji representation) -->
+                <div class="form-group">
+                    <label class="form-label">Pick List Icon</label>
+                    <div class="icon-picker-grid" id="list-icon-picker">
+                        <button type="button" class="picker-icon active" data-icon="📁">📁</button>
+                        <button type="button" class="picker-icon" data-icon="💼">💼</button>
+                        <button type="button" class="picker-icon" data-icon="🛒">🛒</button>
+                        <button type="button" class="picker-icon" data-icon="💪">💪</button>
+                        <button type="button" class="picker-icon" data-icon="💡">💡</button>
+                        <button type="button" class="picker-icon" data-icon="✈️">✈️</button>
+                        <button type="button" class="picker-icon" data-icon="🍕">🍕</button>
+                        <button type="button" class="picker-icon" data-icon="🎨">🎨</button>
+                        <button type="button" class="picker-icon" data-icon="🏠">🏠</button>
+                        <button type="button" class="picker-icon" data-icon="📚">📚</button>
+                    </div>
+                </div>
+
+                <!-- Custom Accent colors selection -->
+                <div class="form-group">
+                    <label class="form-label">Pick Accent Glow Color</label>
+                    <div class="color-picker-grid" id="list-color-picker">
+                        <button type="button" class="picker-color color-pink active" data-color="#ff007f" style="background:#ff007f;"></button>
+                        <button type="button" class="picker-color color-cyan" data-color="#00f0ff" style="background:#00f0ff;"></button>
+                        <button type="button" class="picker-color color-purple" data-color="#be2edd" style="background:#be2edd;"></button>
+                        <button type="button" class="picker-color color-gold" data-color="#f0932b" style="background:#f0932b;"></button>
+                        <button type="button" class="picker-color color-aurora" data-color="#00ffcc" style="background:#00ffcc;"></button>
+                        <button type="button" class="picker-color color-blue" data-color="#00a8cc" style="background:#00a8cc;"></button>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="modal-list-cancel" class="secondary-btn">Cancel</button>
+                    <button type="submit" class="primary-btn glow-btn">Create List</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Dynamic Toast Undo Notification Container -->
+    <div id="toast-container" class="toast-stack-container">
+        <!-- Toast elements injected dynamically -->
+    </div>
+
+    <!-- Main Logic Script -->
+    <script src="script.js"></script>
+</body>
+</html>
